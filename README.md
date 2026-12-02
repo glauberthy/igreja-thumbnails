@@ -10,11 +10,11 @@ O manual de identidade visual está sendo feito **neste branch, `manual-marca`**
 | Arquivo | O que é |
 |---|---|
 | `identidade/manual/manual-marca-pib-ipsep.pdf` | O manual, 19 páginas (gerado do `.html` ao lado pelo Chrome headless) |
-| `identidade/manual/svg/` | Versões do símbolo: cor, fundo verde, branco, preto, verde, verde-escuro e contorno |
+| `identidade/manual/svg/` | Versões do símbolo: cor, fundo verde, branco, preto, verde, verde-escuro e contorno. `svg/outras-cores/`: azul, vinho, roxo e dourado, em teste (dourado reprova: 2,55:1 com branco) |
 | `identidade/manual/video/` | Vinheta de abertura de 5 s, em 16:9 e 9:16 (`renderizar.sh` gera de novo) |
 | `identidade/manual/modelos/` | Modelo de arte de culto (`arte.html`) e 4 exemplos em PNG |
 | `identidade/manual/fontes/` | Nunito e Lora, licença SIL Open Font License |
-| `identidade/manual/site/` | CSS e script que aplicam a marca sobre a página inicial de pibipsep.com.br, com o símbolo em contorno vazado como marca d'água na seção Ao vivo e no rodapé (`teste.css`: botões para alternar logo em duas cores / cor única / contorno) |
+| `identidade/manual/site/` | CSS e script que aplicam a marca sobre a página inicial de pibipsep.com.br, com o símbolo em contorno vazado como marca d'água na seção Ao vivo e no rodapé (`teste.css` + página de teste gerada pelo `gerar_site.py`: painel “Configurar marca” com versão e cor do logo — verde, azul #334F9F, vinho #8A2536, roxo #5B2A86 —, fundo claro #e3e9ee / #F0F2F2 / branco, marca d'água, cada elemento gráfico e tamanho do logo de 24 a 120 px) |
 | `identidade/manual/LEIA-ME.txt` | Qual arquivo usar em cada caso, para quem não é designer |
 
 ### Decisão pendente: manual de 02/12 × briefing de outubro

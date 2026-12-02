@@ -6,8 +6,48 @@ body[data-l=unica] .marca-simbolo.v-unica,body[data-l=contorno] .marca-simbolo.v
 /* marca d'água vem do marca.css; aqui só o botão "Sem" desliga */
 body[data-a=nao] #video::before,body[data-a=nao] #footer .footer-top::before{display:none}
 
-#teste-marca{position:fixed;z-index:9999;left:12px;bottom:12px;background:#fff;border-radius:10px;padding:8px 10px;
-  box-shadow:0 4px 18px rgba(0,0,0,.25);font:13px Nunito,sans-serif;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px)}
-#teste-marca b{color:#264940;margin:0 2px 0 6px}
-#teste-marca button{border:1px solid #264940;background:#fff;color:#264940;border-radius:20px;padding:4px 10px;font:inherit;cursor:pointer}
-#teste-marca button.on{background:#264940;color:#fff}
+#teste-marca{position:fixed;z-index:9999;left:12px;bottom:12px;background:#fff;border-radius:12px;padding:8px;
+  box-shadow:0 4px 18px rgba(0,0,0,.25);font:13px Nunito,sans-serif;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto}
+#tm-abre{border:0;background:#264940;color:#fff;border-radius:8px;padding:6px 12px;font:800 13px Nunito,sans-serif;cursor:pointer}
+#tm-corpo{display:none;margin-top:6px}#teste-marca.aberto #tm-corpo{display:block}
+.tm-g{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 0;border-top:1px solid #eee}
+.tm-g b{color:#264940;width:120px;flex:none}
+#tm-corpo button{border:1px solid #264940;background:#fff;color:#264940;border-radius:20px;padding:3px 9px;font:inherit;cursor:pointer}
+#tm-corpo button.on{background:#264940;color:#fff}
+
+/* cor do logo: nome PIB IPSEP do cabeçalho acompanha */
+#header .marca-nome{color:var(--cor-logo,#398C36)}
+/* fundo claro: o site usa #e3e9ee no banner, nas atividades e nas ondas */
+body[data-f=neutro] #banner,body[data-f=neutro] #atividades-aniversariates{background:#F0F2F2!important}
+body[data-f=neutro] path[fill="#e3e9ee"]{fill:#F0F2F2}
+body[data-f=branco] #banner,body[data-f=branco] #atividades-aniversariates{background:#fff!important}
+body[data-f=branco] path[fill="#e3e9ee"]{fill:#fff}
+
+/* ---- Elementos gráficos da marca (manual, pág. 11), cada um ligado pelo seu botão no painel (data-arco, data-pontos, data-comunhao, data-anel, data-hachura) ----
+   Regra de proporção: elemento é detalhe. Opacidade baixa nos fundos; cor cheia só no arco do título. */
+#banner,#artigos,#atividades-aniversariates,#podcast{position:relative;overflow:hidden}
+#banner>*,#artigos>*,#atividades-aniversariates>*,#podcast>*{position:relative;z-index:1}
+body[data-pontos=sim] #banner::before,body[data-pontos=sim] #banner::after,body[data-pontos=sim] #artigos::before,
+body[data-comunhao=sim] #atividades-aniversariates::before,body[data-anel=sim] #podcast::before{content:"";position:absolute;z-index:0;pointer-events:none}
+/* arco verde-limão sob o título de cada seção */
+body[data-arco=sim] h2.section-title{line-height:1.2!important} /* o site usa line-height:1px no título; sem isto o arco cai em cima do texto */
+body[data-arco=sim] h2.section-title::after{content:"";display:block;width:40px;height:22px;margin-top:8px;background:url(img/el-arco.svg) no-repeat left/contain}
+/* textura de pontos: canto do banner e lateral dos artigos */
+body[data-pontos=sim] #banner::before{width:240px;height:150px;right:3%;top:18px;background:url(img/el-pontos.svg) 0 0/30px 30px;opacity:.18}
+body[data-pontos=sim] #banner::after{width:180px;height:120px;left:2%;bottom:90px;background:url(img/el-pontos.svg) 0 0/30px 30px;opacity:.18}
+body[data-pontos=sim] #artigos::before{width:150px;height:330px;left:-40px;top:40px;background:url(img/el-pontos.svg) 0 0/30px 30px;opacity:.12}
+/* comunhão (dois círculos) atrás das atividades */
+body[data-comunhao=sim] #atividades-aniversariates::before{width:620px;height:440px;left:-260px;top:40px;background:url(img/el-comunhao.svg) no-repeat center/contain;opacity:.14}
+/* anel grande no podcast */
+body[data-anel=sim] #podcast::before{width:520px;height:520px;right:-200px;top:-80px;background:url(img/el-anel.svg) no-repeat center/contain;opacity:.08}
+/* faixa de hachura acima do rodapé */
+#footer{position:relative}
+body[data-hachura=sim] #footer::before{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:12px;background:url(img/el-hachura.svg) repeat-x 0 0/40px 12px;opacity:.9}
+
+/* tamanho do logo (controle deslizante): o cabeçalho cresce junto e o banner desce */
+#header#header{height:calc(var(--logo-h,42px) + 30px)}
+#header .marca-simbolo{height:var(--logo-h,42px)!important}
+#header .marca-nome{font-size:calc(var(--logo-h,42px) * .62)}
+#banner{margin-top:calc(var(--logo-h,42px) + 30px)!important}
+#tm-tam{width:180px;accent-color:#264940}
+#tm-tam-info{font-weight:700;color:#264940}

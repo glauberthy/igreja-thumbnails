@@ -59,16 +59,55 @@ t = t.replace('<img src="img/simbolo-fundo-verde.svg" alt="" class="marca-simbol
   '<img src="img/simbolo-branco.svg" alt="" class="marca-simbolo v-unica">'
   '<img src="img/simbolo-contorno-vazado-branco.svg" alt="" class="marca-simbolo v-contorno">'
   '<img src="img/contorno-branco-miolo-verde-lima.svg" alt="" class="marca-simbolo v-cc">')
-painel = '''<div id="teste-marca"><b>Logo</b>
-<button data-l="cor">Duas cores</button><button data-l="unica">Cor única</button><button data-l="contorno">Contorno</button><button data-l="cc">Contorno + cor</button>
-<b>Marca d'água</b><button data-a="sim">Com</button><button data-a="nao">Sem</button></div>
+painel = """<div id="teste-marca"><button id="tm-abre">⚙ Configurar marca</button><div id="tm-corpo"></div></div>
 <script>
-const q=new URLSearchParams(location.search), b=document.body;
-function aplica(l,a){b.dataset.l=l;b.dataset.a=a;history.replaceState(null,'','?l='+l+'&a='+a);
- document.querySelectorAll('#teste-marca button').forEach(x=>x.classList.toggle('on',x.dataset.l===l||x.dataset.a===a));}
-aplica(q.get('l')||'cor',q.get('a')||'sim');
-document.querySelectorAll('#teste-marca button').forEach(x=>x.onclick=()=>aplica(x.dataset.l||b.dataset.l,x.dataset.a||b.dataset.a));
-</script>'''
+// Painel da página de teste. Cada grupo vira um atributo data-* no <body>; o teste.css reage a eles.
+// O estado vai para a URL (?l=cor&c=verde...), então dá para mandar o link de uma combinação.
+const GRUPOS = [
+  ['l','Logo',[['cor','Duas cores'],['unica','Cor única'],['contorno','Contorno'],['cc','Contorno + cor']]],
+  ['c','Cor do logo',[['verde','Verde'],['azul','Azul #334F9F'],['vinho','Vinho #8A2536'],['roxo','Roxo #5B2A86']]],
+  ['f','Fundo claro',[['atual','#e3e9ee (atual)'],['neutro','#F0F2F2'],['branco','Branco']]],
+  ['a',"Marca d'água",[['sim','Com'],['nao','Sem']]],
+  ['arco','Arco nos títulos',[['sim','Com'],['nao','Sem']]],
+  ['pontos','Textura de pontos',[['sim','Com'],['nao','Sem']]],
+  ['comunhao','Dois círculos',[['sim','Com'],['nao','Sem']]],
+  ['anel','Anel',[['sim','Com'],['nao','Sem']]],
+  ['hachura','Hachura no rodapé',[['sim','Com'],['nao','Sem']]],
+];
+const COR = {verde:['simbolo-cor.svg','simbolo-fundo-verde.svg','#398C36'],
+  azul:['outras-cores/simbolo-azul.svg','outras-cores/simbolo-azul-fundo.svg','#334F9F'],
+  vinho:['outras-cores/simbolo-vinho.svg','outras-cores/simbolo-vinho-fundo.svg','#8A2536'],
+  roxo:['outras-cores/simbolo-roxo.svg','outras-cores/simbolo-roxo-fundo.svg','#5B2A86']};
+const q=new URLSearchParams(location.search), b=document.body, corpo=document.getElementById('tm-corpo');
+for (const [k,rot,ops] of GRUPOS){
+  b.dataset[k]=q.get(k)||ops[0][0];
+  const g=document.createElement('div'); g.className='tm-g'; g.innerHTML='<b>'+rot+'</b>';
+  for (const [v,txt] of ops){ const x=document.createElement('button'); x.textContent=txt; x.dataset.k=k; x.dataset.v=v;
+    x.onclick=()=>{b.dataset[k]=v; atualiza();}; g.appendChild(x); }
+  corpo.appendChild(g);
+}
+// tamanho do logo no cabeçalho: controle deslizante de 24 a 120 px de altura do símbolo
+const gt=document.createElement('div'); gt.className='tm-g';
+gt.innerHTML='<b>Tamanho do logo</b><input id="tm-tam" type="range" min="24" max="120" step="2"><span id="tm-tam-info"></span>';
+corpo.appendChild(gt);
+const tam=document.getElementById('tm-tam'); tam.value=q.get('tam')||42;
+tam.oninput=()=>atualiza();
+function atualiza(){
+  const h=+tam.value; b.dataset.tam=h; b.style.setProperty('--logo-h',h+'px');
+  // traço do contorno = 1,84% da altura do símbolo (medido no SVG: 2,49 de 135,6 unidades)
+  const linha=(h*0.0184).toFixed(2);
+  document.getElementById('tm-tam-info').innerHTML=h+' px · linha do contorno '+linha+' px'+(linha<1.5?' <span style="color:#C0392B">(fina demais)</span>':'');
+  const c=COR[b.dataset.c]; // cor do logo: troca o arquivo da versão em duas cores e a cor do nome no cabeçalho
+  document.querySelectorAll('#header .v-cor').forEach(i=>i.src='img/'+c[0]);
+  document.querySelectorAll('#footer .v-cor').forEach(i=>i.src='img/'+c[1]);
+  b.style.setProperty('--cor-logo',c[2]);
+  document.querySelectorAll('#tm-corpo button').forEach(x=>x.classList.toggle('on',b.dataset[x.dataset.k]===x.dataset.v));
+  history.replaceState(null,'','?'+GRUPOS.map(g=>g[0]+'='+b.dataset[g[0]]).join('&')+'&tam='+b.dataset.tam);
+}
+document.getElementById('tm-abre').onclick=()=>document.getElementById('teste-marca').classList.toggle('aberto');
+if(q.get('painel')!=='fechado') document.getElementById('teste-marca').classList.add('aberto');
+atualiza();
+</script>"""
 t = t.replace('</body>', painel + '</body>')
 t = t.replace('<link rel="stylesheet" href="marca.css">','<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="teste.css">')
 t = t.replace('<title>[Proposta de marca]','<title>[Teste de logo]')
