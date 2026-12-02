@@ -38,6 +38,21 @@ def vazado(cor):
        + ''.join(ext) + ''.join(inn) + '</mask></defs>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" {VB}><g {TR}>' + m +
             f'<rect x="0" y="0" width="1000" height="1000" fill="{cor}" mask="url(#miolo)"/></g></svg>\n')
+
+def contorno_cor(linha, miolo_fig=None, miolo_b=None):
+    # Contorno de uma cor com o miolo pintado de outra (figuras e "b" podem ter cores diferentes).
+    # Miolo None = transparente. A linha é o externo menos o interno (máscara), então não sobra borda.
+    ext=[f'<{t} {a}="{v}" fill="#fff"/>' for (t,c,a,v) in paths if c in ('st1','st2')]
+    inn=[f'<{t} {a}="{v}" fill="#000"/>' for (t,c,a,v) in paths if c not in ('st1','st2')]
+    corpo=''
+    for i,(t,c,a,v) in enumerate(paths):
+        if c in ('st1','st2'): continue
+        cor = miolo_b if i>=8 else miolo_fig
+        if cor: corpo+=f'<{t} {a}="{v}" fill="{cor}"/>'
+    m=('<defs><mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">'
+       + ''.join(ext) + ''.join(inn) + '</mask></defs>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" {VB}><g {TR}>' + m + corpo +
+            f'<rect x="0" y="0" width="1000" height="1000" fill="{linha}" mask="url(#linha)"/></g></svg>\n')
 V = {
  'simbolo-cor': svg('#398C36','#BCC900'),
  'simbolo-fundo-verde': svg('#FFFFFF','#BCC900'),
@@ -55,5 +70,12 @@ V = {
 }
 V['simbolo-contorno-vazado-branco']=vazado('#FFFFFF')
 V['simbolo-contorno-vazado-verde']=vazado('#398C36')
+# contorno com miolo colorido (pedido em 02/12): linha de uma cor, miolo de outra
+V['contorno-verde-miolo-lima']        = contorno_cor('#398C36', '#BCC900', '#BCC900')
+V['contorno-escuro-miolo-verde-lima'] = contorno_cor('#264940', '#398C36', '#BCC900')
+V['contorno-escuro-miolo-lima']       = contorno_cor('#264940', '#BCC900', '#BCC900')
+V['contorno-branco-miolo-verde-lima'] = contorno_cor('#FFFFFF', '#398C36', '#BCC900')
+V['contorno-lima-miolo-verde']        = contorno_cor('#BCC900', '#398C36', '#398C36')
+V['contorno-lima-vazado']             = contorno_cor('#BCC900')
 for k,v in V.items(): (d/f'svg/{k}.svg').write_text(v)
 print(len(paths), 'formas;', list(V))

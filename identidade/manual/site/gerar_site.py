@@ -52,13 +52,15 @@ t = html
 t = t.replace('<img src="img/simbolo-cor.svg" alt="" class="marca-simbolo">',
   '<img src="img/simbolo-cor.svg" alt="" class="marca-simbolo v-cor">'
   '<img src="img/simbolo-verde.svg" alt="" class="marca-simbolo v-unica">'
-  '<img src="img/simbolo-contorno-vazado-verde.svg" alt="" class="marca-simbolo v-contorno">')
+  '<img src="img/simbolo-contorno-vazado-verde.svg" alt="" class="marca-simbolo v-contorno">'
+  '<img src="img/contorno-escuro-miolo-verde-lima.svg" alt="" class="marca-simbolo v-cc">')
 t = t.replace('<img src="img/simbolo-fundo-verde.svg" alt="" class="marca-simbolo">',
   '<img src="img/simbolo-fundo-verde.svg" alt="" class="marca-simbolo v-cor">'
   '<img src="img/simbolo-branco.svg" alt="" class="marca-simbolo v-unica">'
-  '<img src="img/simbolo-contorno-vazado-branco.svg" alt="" class="marca-simbolo v-contorno">')
+  '<img src="img/simbolo-contorno-vazado-branco.svg" alt="" class="marca-simbolo v-contorno">'
+  '<img src="img/contorno-branco-miolo-verde-lima.svg" alt="" class="marca-simbolo v-cc">')
 painel = '''<div id="teste-marca"><b>Logo</b>
-<button data-l="cor">Duas cores</button><button data-l="unica">Cor única</button><button data-l="contorno">Contorno</button>
+<button data-l="cor">Duas cores</button><button data-l="unica">Cor única</button><button data-l="contorno">Contorno</button><button data-l="cc">Contorno + cor</button>
 <b>Marca d'água</b><button data-a="sim">Com</button><button data-a="nao">Sem</button></div>
 <script>
 const q=new URLSearchParams(location.search), b=document.body;

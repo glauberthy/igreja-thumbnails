@@ -1,7 +1,7 @@
 /* Só para a página de teste (pibipsep-marca-teste.html) */
-.marca-simbolo.v-unica,.marca-simbolo.v-contorno{display:none}
-body[data-l=unica] .marca-simbolo.v-cor,body[data-l=contorno] .marca-simbolo.v-cor{display:none}
-body[data-l=unica] .marca-simbolo.v-unica,body[data-l=contorno] .marca-simbolo.v-contorno{display:inline-block}
+.marca-simbolo.v-unica,.marca-simbolo.v-contorno,.marca-simbolo.v-cc{display:none}
+body[data-l=unica] .marca-simbolo.v-cor,body[data-l=contorno] .marca-simbolo.v-cor,body[data-l=cc] .marca-simbolo.v-cor{display:none}
+body[data-l=unica] .marca-simbolo.v-unica,body[data-l=contorno] .marca-simbolo.v-contorno,body[data-l=cc] .marca-simbolo.v-cc{display:inline-block}
 
 /* marca d'água vem do marca.css; aqui só o botão "Sem" desliga */
 body[data-a=nao] #video::before,body[data-a=nao] #footer .footer-top::before{display:none}
