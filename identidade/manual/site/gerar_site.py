@@ -44,3 +44,31 @@ html = html.replace('Copyright <strong data-v-dd36beda="">PIB</strong>IPSEP','Co
 html = html.replace('<title>PIB IPSEP','<title>[Proposta de marca] PIB IPSEP')
 (d/'pibipsep-marca.html').write_text(html)
 print('ok', html.count('marca-simbolo'), 'logos trocados')
+
+# --- página de teste: alternar versões do logo e a marca d'água em contorno ---
+# Gera pibipsep-marca-teste.html com botões no canto: logo em duas cores / cor única / contorno,
+# e marca d'água grande em contorno nas faixas escuras (seção Ao vivo e rodapé).
+t = html
+t = t.replace('<img src="img/simbolo-cor.svg" alt="" class="marca-simbolo">',
+  '<img src="img/simbolo-cor.svg" alt="" class="marca-simbolo v-cor">'
+  '<img src="img/simbolo-verde.svg" alt="" class="marca-simbolo v-unica">'
+  '<img src="img/simbolo-contorno-vazado-verde.svg" alt="" class="marca-simbolo v-contorno">')
+t = t.replace('<img src="img/simbolo-fundo-verde.svg" alt="" class="marca-simbolo">',
+  '<img src="img/simbolo-fundo-verde.svg" alt="" class="marca-simbolo v-cor">'
+  '<img src="img/simbolo-branco.svg" alt="" class="marca-simbolo v-unica">'
+  '<img src="img/simbolo-contorno-vazado-branco.svg" alt="" class="marca-simbolo v-contorno">')
+painel = '''<div id="teste-marca"><b>Logo</b>
+<button data-l="cor">Duas cores</button><button data-l="unica">Cor única</button><button data-l="contorno">Contorno</button>
+<b>Marca d'água</b><button data-a="sim">Com</button><button data-a="nao">Sem</button></div>
+<script>
+const q=new URLSearchParams(location.search), b=document.body;
+function aplica(l,a){b.dataset.l=l;b.dataset.a=a;history.replaceState(null,'','?l='+l+'&a='+a);
+ document.querySelectorAll('#teste-marca button').forEach(x=>x.classList.toggle('on',x.dataset.l===l||x.dataset.a===a));}
+aplica(q.get('l')||'cor',q.get('a')||'sim');
+document.querySelectorAll('#teste-marca button').forEach(x=>x.onclick=()=>aplica(x.dataset.l||b.dataset.l,x.dataset.a||b.dataset.a));
+</script>'''
+t = t.replace('</body>', painel + '</body>')
+t = t.replace('<link rel="stylesheet" href="marca.css">','<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="teste.css">')
+t = t.replace('<title>[Proposta de marca]','<title>[Teste de logo]')
+(d/'pibipsep-marca-teste.html').write_text(t)
+print('teste ok', t.count('v-contorno'), 'logos com 3 versões')

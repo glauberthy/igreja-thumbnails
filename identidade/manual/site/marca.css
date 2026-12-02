@@ -30,3 +30,12 @@ h1,h2,h3,h4,.section-title p,h2.section-title{font-weight:800}
 .btn-success,.btn-outline-success:hover{background-color:var(--verde-texto)!important;border-color:var(--verde-texto)!important;color:#fff!important}
 .btn-outline-success{color:var(--verde-texto)!important;border-color:var(--verde-texto)!important}
 #video a.btn-se-inscrever{background:var(--lima)!important;color:#000!important;font-weight:800}
+
+/* marca d'água: símbolo em contorno vazado branco, grande, cortado na borda, 14% de opacidade.
+   Só nas faixas escuras. Texto branco por cima continua com 6,68:1; verde-limão cai para 3,66:1 (só ícone). */
+#video,#footer .footer-top{position:relative;overflow:hidden}
+#video>*,#footer .footer-top>*{position:relative;z-index:1}
+#video::before,#footer .footer-top::before{content:"";position:absolute;z-index:0;
+  background:url(img/simbolo-contorno-vazado-branco.svg) no-repeat center/contain;opacity:.14;pointer-events:none}
+#video::before{width:900px;height:600px;right:-260px;top:50%;transform:translateY(-50%)}
+#footer .footer-top::before{width:700px;height:470px;left:-220px;bottom:-140px}

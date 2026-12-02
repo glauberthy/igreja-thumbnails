@@ -29,6 +29,15 @@ def svg(fig, b, inner=None, binner=None, vao=False):
     else:
         corpo = ''.join(figs) + ''.join(bs)
     return f'<svg xmlns="http://www.w3.org/2000/svg" {VB}><g {TR}>' + corpo + '</g></svg>\n'
+
+def vazado(cor):
+    # Contorno com o miolo transparente (máscara): serve sobre qualquer fundo, inclusive foto.
+    ext=[f'<{t} {a}="{v}" fill="#fff"/>' for (t,c,a,v) in paths if c in ('st1','st2')]
+    inn=[f'<{t} {a}="{v}" fill="#000"/>' for (t,c,a,v) in paths if c not in ('st1','st2')]
+    m=('<defs><mask id="miolo" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">'
+       + ''.join(ext) + ''.join(inn) + '</mask></defs>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" {VB}><g {TR}>' + m +
+            f'<rect x="0" y="0" width="1000" height="1000" fill="{cor}" mask="url(#miolo)"/></g></svg>\n')
 V = {
  'simbolo-cor': svg('#398C36','#BCC900'),
  'simbolo-fundo-verde': svg('#FFFFFF','#BCC900'),
@@ -44,5 +53,7 @@ V = {
  'exemplo-laser': svg('#3b2a17','#3b2a17','#c9a77c','#c9a77c'),
  'simbolo-contorno-verde': svg('#398C36','#398C36','#FFFFFF','#FFFFFF'),
 }
+V['simbolo-contorno-vazado-branco']=vazado('#FFFFFF')
+V['simbolo-contorno-vazado-verde']=vazado('#398C36')
 for k,v in V.items(): (d/f'svg/{k}.svg').write_text(v)
 print(len(paths), 'formas;', list(V))

@@ -8,6 +8,8 @@ svg/simbolo-preto.svg        Uma cor, preto puro: xerox, impressora P&B, carimbo
 svg/simbolo-verde.svg        Uma cor, verde: camiseta, caneca, adesivo de uma cor.
 svg/simbolo-verde-escuro.svg Uma cor, verde-escuro: timbrado e certificado (só impressão colorida ou tela).
 svg/simbolo-contorno-*.svg   Contorno: só fundo grande, neon, laser, adesivo. Nunca pequeno.
+svg/simbolo-contorno-vazado-branco.svg  Contorno com miolo transparente: marca d'água sobre
+                             fundo escuro ou foto (site: seção Ao vivo e rodapé, 14% de opacidade).
 video/vinheta-16x9.mp4       Abertura de 5 s para YouTube, telão e transmissão.
 video/vinheta-9x16.mp4       Abertura de 5 s para Reels e Stories.
 modelos/arte.html            Modelo das artes de culto; modelos/gerar_artes.sh gera os PNG.

@@ -14,7 +14,7 @@ O manual de identidade visual está sendo feito **neste branch, `manual-marca`**
 | `identidade/manual/video/` | Vinheta de abertura de 5 s, em 16:9 e 9:16 (`renderizar.sh` gera de novo) |
 | `identidade/manual/modelos/` | Modelo de arte de culto (`arte.html`) e 4 exemplos em PNG |
 | `identidade/manual/fontes/` | Nunito e Lora, licença SIL Open Font License |
-| `identidade/manual/site/` | CSS e script que aplicam a marca sobre a página inicial de pibipsep.com.br |
+| `identidade/manual/site/` | CSS e script que aplicam a marca sobre a página inicial de pibipsep.com.br, com o símbolo em contorno vazado como marca d'água na seção Ao vivo e no rodapé (`teste.css`: botões para alternar logo em duas cores / cor única / contorno) |
 | `identidade/manual/LEIA-ME.txt` | Qual arquivo usar em cada caso, para quem não é designer |
 
 ### Decisão pendente: manual de 02/12 × briefing de outubro
