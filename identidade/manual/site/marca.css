@@ -1,0 +1,32 @@
+/* Marca PIB IPSEP aplicada sobre o CSS do site (ver ../manual-marca-pib-ipsep.pdf) */
+@font-face{font-family:Nunito;src:url(fontes/Nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--verde:#398C36;--verde-texto:#378634;--lima:#BCC900;--escuro:#264940;
+  --bs-body-font-family:Nunito,system-ui,sans-serif;--bs-success:#378634;--bs-success-rgb:55,134,52}
+body,h1,h2,h3,h4,h5,h6,.btn,input,textarea,button{font-family:Nunito,system-ui,sans-serif!important}
+h1,h2,h3,h4,.section-title p,h2.section-title{font-weight:800}
+
+/* faixa de contato no topo: verde-escuro, texto branco (9,96:1) */
+#topbar{background:var(--escuro)!important;color:#fff!important}
+
+/* cabeçalho branco: a assinatura principal do manual é sobre fundo branco.
+   Texto do menu em verde-escuro (9,96:1); o branco sobre o verde do site atual ficava em 4,2:1. */
+#header#header{background:#fff!important;background-image:none!important;box-shadow:0 1px 0 #e6e6e6}
+#header .logo a{display:flex;align-items:center;gap:12px;text-decoration:none}
+#header .marca-simbolo{height:42px;width:auto}
+.marca-nome{font-weight:900;font-size:26px;letter-spacing:-.3px;color:var(--verde);line-height:1}
+#header .navbar a,#header .navbar a:focus{color:var(--escuro)!important;font-weight:700}
+#header .navbar a:hover,#header .navbar .active,#header .navbar .active:focus,#header .navbar li:hover>a{color:var(--verde-texto)!important}
+#header .navbar .getstarted,#header .navbar .getstarted:focus{background:var(--lima)!important;color:#000!important;font-weight:800}
+#header .mobile-nav-toggle,#header .bi-list{color:var(--escuro)!important}
+
+/* rodapé verde-escuro com a versão do símbolo para fundo escuro */
+#footer,#footer .footer-top{background:var(--escuro)!important;color:#fff}
+#footer h3 .marca-simbolo{height:40px;width:auto;margin-right:10px}
+#footer h3 .marca-nome{color:#fff;font-size:24px}
+#footer h3{display:flex;align-items:center}
+#footer a,#footer p{color:#fff}
+
+/* botões: verde de texto (#378634) com branco passa 4,5:1 */
+.btn-success,.btn-outline-success:hover{background-color:var(--verde-texto)!important;border-color:var(--verde-texto)!important;color:#fff!important}
+.btn-outline-success{color:var(--verde-texto)!important;border-color:var(--verde-texto)!important}
+#video a.btn-se-inscrever{background:var(--lima)!important;color:#000!important;font-weight:800}

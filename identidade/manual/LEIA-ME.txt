@@ -1,0 +1,19 @@
+MARCA PIB IPSEP — o que tem nesta pasta
+
+manual-marca-pib-ipsep.pdf   O manual (15 páginas). Comece por aqui.
+svg/simbolo-cor.svg          Símbolo principal: fundo branco.
+svg/simbolo-fundo-verde.svg  Símbolo sobre fundo verde ou foto escura (foto de perfil do Instagram).
+svg/simbolo-branco.svg       Uma cor, branco (canto de vídeo, sobre foto escura).
+svg/simbolo-preto.svg        Uma cor, preto puro: xerox, impressora P&B, carimbo, jornal, silk.
+svg/simbolo-verde.svg        Uma cor, verde: camiseta, caneca, adesivo de uma cor.
+svg/simbolo-verde-escuro.svg Uma cor, verde-escuro: timbrado e certificado (só impressão colorida ou tela).
+svg/simbolo-contorno-*.svg   Contorno: só fundo grande, neon, laser, adesivo. Nunca pequeno.
+video/vinheta-16x9.mp4       Abertura de 5 s para YouTube, telão e transmissão.
+video/vinheta-9x16.mp4       Abertura de 5 s para Reels e Stories.
+modelos/arte.html            Modelo das artes de culto; modelos/gerar_artes.sh gera os PNG.
+fontes/                      Nunito e Lora (grátis, licença OFL). Instale com dois cliques no .ttf.
+
+Cores: verde #398C36 · verde-limão #BCC900 (só no símbolo, nunca em texto) · verde-escuro #264940 (faixas, rodapé, fundo das artes, texto)
+
+Para quem mantém (não é para os irmãos): o manual é gerado de manual-marca-pib-ipsep.html
+pelo Chrome headless; gerar_svgs.py refaz os SVG; video/renderizar.sh refaz os MP4.
